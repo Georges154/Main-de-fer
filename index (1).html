@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Main de fer</title>
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Main de fer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{--bg:#0b1220;--panel:#121b2e;--line:#26364f;--fg:#eef6ff;--muted:#8fa3bf;--ice:#5ef2ff;--lime:#b6ff3b;--red:#ff4d5e;
+--display:"Russo One","Impact",system-ui,sans-serif;--body:"Nunito",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}html,body{min-height:100%}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at top,#143457 0%,var(--bg) 62%) no-repeat;background-color:var(--bg);color:var(--fg);font:600 16px/1.35 var(--body);
+padding:calc(env(safe-area-inset-top,0px) + 20px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:480px;margin:0 auto;padding-top:40px;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,13vw,64px);line-height:.95;margin:0;text-align:center;background:linear-gradient(180deg,var(--ice),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{text-align:center;color:var(--muted);margin:-6px 0 0}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.lead{font-family:var(--display);font-size:22px;margin:0;text-align:center}
+.addrow{display:flex;gap:8px}
+input{flex:1;min-width:0;font:inherit;font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#0d1526;color:var(--fg)}
+input:focus{outline:none;border-color:var(--ice)}
+button{font:inherit;cursor:pointer;border:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.btn{background:var(--ice);color:#04141a;border-radius:12px;padding:0 18px;font-weight:800;font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:36px}
+.chip{background:#0d1526;color:var(--fg);border:2px solid var(--line);border-radius:99px;padding:7px 14px;font-weight:700;font-size:15px}
+.chip.on{background:var(--lime);border-color:var(--lime);color:#10200a}
+.chip.p::after{content:" ✕";color:var(--muted)}
+.setrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lbl{color:var(--muted);width:74px}
+.err{color:var(--red);text-align:center;margin:0;min-height:1.2em}
+.big{font-family:var(--display);font-size:22px;padding:18px;border-radius:16px;background:linear-gradient(180deg,var(--ice),#27b4d6);color:#04141a;box-shadow:0 5px 0 #145b70}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 #145b70}
+.big.alt{background:transparent;border:2px solid var(--line);box-shadow:none;color:var(--muted);font-size:18px;padding:12px}
+.who{font-family:var(--display);font-size:32px;text-align:center;margin:0;overflow-wrap:anywhere}
+.center{text-align:center;margin:0}.muted{color:var(--muted)}
+.idea{background:#0d1526;border:2px dashed var(--ice);border-radius:14px;padding:14px;text-align:center;margin:0}
+.count{font-family:var(--display);font-size:120px;line-height:1;text-align:center;color:var(--lime);margin:0}
+.time{font-family:var(--display);font-size:clamp(64px,22vw,96px);line-height:1;text-align:center;margin:0;font-variant-numeric:tabular-nums}
+.meter{height:16px;background:#0d1526;border:2px solid var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:100%;transform-origin:left;background:linear-gradient(90deg,var(--lime),var(--ice))}
+.meter.shake i{background:linear-gradient(90deg,var(--ice),var(--red))}
+.mlbl{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:6px}
+.lb{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:r}
+.lb li{display:flex;gap:10px;padding:9px 14px;background:#0d1526;border-radius:12px;counter-increment:r}
+.lb li::before{content:counter(r);width:24px;color:var(--muted);font-family:var(--display)}
+.lb li:nth-child(1)::before{content:"🥇"}.lb li:nth-child(2)::before{content:"🥈"}.lb li:nth-child(3)::before{content:"🥉"}
+.lb li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb li b{color:var(--lime);font-variant-numeric:tabular-nums}
+.bigtime{font-family:var(--display);font-size:64px;text-align:center;color:var(--lime);margin:0;font-variant-numeric:tabular-nums}
+#mute{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(12px,env(safe-area-inset-right,0px));z-index:30;background:var(--panel);border:2px solid var(--line);border-radius:99px;width:44px;height:44px;font-size:20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<button id="mute" aria-label="Son">🔊</button>
+<div class="wrap">
+  <h1>MAIN<br>DE FER</h1>
+  <p class="tag">Tiens le téléphone sans bouger.</p>
+
+  <section class="card" id="setup">
+    <p class="lead">Qui joue ?</p>
+    <div class="addrow"><input id="nm" maxlength="12" placeholder="Prénom" autocomplete="off" enterkeyhint="done"><button class="btn" id="add" aria-label="Ajouter">+</button></div>
+    <p class="err" id="err"></p>
+    <div class="chips" id="chips"></div>
+    <div class="setrow"><span class="lbl">Niveau</span>
+      <button class="chip" data-l="easy">Facile</button><button class="chip" data-l="normal">Normal</button><button class="chip" data-l="hard">Hardcore</button></div>
+    <p class="center muted" id="rule" style="font-size:14px">À tour de rôle, tends le bras avec le téléphone. Les autres essaient de te distraire, sans te toucher !</p>
+    <p class="err" id="goerr"></p>
+    <button class="big" id="go">C'EST PARTI</button>
+    <p class="center muted" id="best0"></p>
+  </section>
+
+  <section class="card" id="turn" hidden>
+    <p class="who" id="who"></p>
+    <p class="center">Tiens le téléphone à bout de bras, bien en main. Ne le pose pas !</p>
+    <p class="idea" id="idea"></p>
+    <button class="big" id="ready">JE SUIS PRÊT</button>
+  </section>
+
+  <section class="card" id="hold" hidden>
+    <p class="count" id="count">3</p>
+    <p class="time" id="time" hidden>0.0</p>
+    <p class="center muted" id="hmsg">Prépare-toi…</p>
+    <div hidden id="gauges">
+      <div class="mlbl"><span>Tremblement</span></div>
+      <div class="meter" id="shakeM"><i id="shake"></i></div>
+      <div class="mlbl" style="margin-top:12px"><span>Calme</span></div>
+      <div class="meter"><i id="life"></i></div>
+    </div>
+  </section>
+
+  <section class="card" id="result" hidden>
+    <p class="who" id="rwho"></p>
+    <p class="bigtime" id="rtime"></p>
+    <p class="center" id="rverdict" style="font-weight:800"></p>
+    <button class="big" id="next">SUIVANT</button>
+  </section>
+
+  <section class="card" id="end" hidden>
+    <p class="lead">🏆 Classement</p>
+    <ol class="lb" id="board"></ol>
+    <p class="center muted" id="rec"></p>
+    <button class="big" id="again">REJOUER</button>
+    <button class="big alt" id="quit">Changer les joueurs</button>
+  </section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const LEVELS={easy:{T:1.0},normal:{T:.6},hard:{T:.35}};   /* T = seuil de tremblement : plus petit = plus dur */
+const CAP=60;                                              /* temps maximum en secondes */
+const IDEAS=["Fais des grimaces","Raconte une blague nulle","Chante une chanson ridicule","Fais des bruits d'animaux","Fais le robot","Fais semblant d'avoir très peur","Fais des compliments absurdes","Imite quelqu'un que tout le monde connaît","Pose des questions bizarres","Mime un métier","Parle avec une voix de dessin animé","Raconte une histoire inventée très gênante","Danse devant lui (sans le toucher)","Fais semblant d'éternuer"];
+function load(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let players=load("mf-players",[]),level=load("mf-level","normal"),muted=load("mf-mute",false);
+if(!LEVELS[level])level="normal";
+let scores={},idx=0,state="idle",life=100,t0=0,lastT=0,raf=0,ac=null,lock=null,listening=false;
+const sens={s:0,g:[0,0,0],init:false,got:false,at:0};
+
+/* ---------- Son ---------- */
+function audio(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==="suspended")ac.resume();return ac}
+function beep(f,d,type){if(muted||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type||"square";o.frequency.value=f;
+  g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(t+d)}
+function paintMute(){$("mute").textContent=muted?"🔇":"🔊"}
+$("mute").onclick=()=>{muted=!muted;save("mf-mute",muted);paintMute()};
+
+/* ---------- Écrans ---------- */
+function show(id){["setup","turn","hold","result","end"].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)}
+async function wake(){try{if(navigator.wakeLock&&!lock)lock=await navigator.wakeLock.request("screen")}catch(e){}}
+function unwake(){try{if(lock){lock.release();lock=null}}catch(e){}}
+
+/* ---------- Capteurs ---------- */
+function onMotion(e){
+  const a=e.accelerationIncludingGravity||e.acceleration;
+  if(!a||a.x==null)return;
+  sens.got=true;sens.at=performance.now();
+  if(!sens.init){sens.g=[a.x,a.y,a.z];sens.init=true}
+  const k=.9;sens.g=[k*sens.g[0]+(1-k)*a.x,k*sens.g[1]+(1-k)*a.y,k*sens.g[2]+(1-k)*a.z];
+  const m=Math.hypot(a.x-sens.g[0],a.y-sens.g[1],a.z-sens.g[2]);
+  const rr=e.rotationRate,r=rr?Math.hypot(rr.alpha||0,rr.beta||0,rr.gamma||0):0;
+  sens.s=sens.s*.8+(m+r*.05)*.2;               /* intensité du tremblement (lissée) */
+}
+async function enableMotion(){
+  try{
+    if(typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function"){
+      const r=await DeviceMotionEvent.requestPermission();if(r!=="granted")return false}
+    if(!listening){window.addEventListener("devicemotion",onMotion);listening=true}
+    return true;
+  }catch(e){return false}
+}
+
+/* ---------- Joueurs ---------- */
+function paintSetup(){
+  const c=$("chips");c.innerHTML="";
+  players.forEach((p,i)=>{const b=document.createElement("button");b.className="chip p";b.textContent=p;b.setAttribute("aria-label","Retirer "+p);
+    b.onclick=()=>{players.splice(i,1);save("mf-players",players);paintSetup()};c.appendChild(b)});
+  document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===level));
+  const best=load("mf-best-"+level,0);$("best0").textContent=best?"Record ("+level+") : "+best.toFixed(1)+" s":"";
+}
+function addPlayer(){
+  const n=$("nm").value.trim().replace(/\s+/g," ");
+  if(!n){$("err").textContent="Écris un prénom.";return}
+  if(players.length>=10){$("err").textContent="10 joueurs maximum.";return}
+  if(players.some(p=>p.toLowerCase()===n.toLowerCase())){$("err").textContent="Ce prénom est déjà dans la liste.";return}
+  players.push(n);save("mf-players",players);$("nm").value="";$("err").textContent="";paintSetup();$("nm").focus();
+}
+$("add").onclick=addPlayer;
+$("nm").addEventListener("keydown",e=>{if(e.key==="Enter")addPlayer()});
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{level=b.dataset.l;save("mf-level",level);paintSetup()});
+
+/* ---------- Tours ---------- */
+function startTurn(){
+  $("who").textContent="À toi, "+players[idx]+" !";
+  $("idea").textContent="Idée pour les autres : "+IDEAS[Math.floor(Math.random()*IDEAS.length)];
+  show("turn");
+}
+$("go").onclick=async()=>{
+  const ge=$("goerr");ge.textContent="";
+  try{
+    if($("nm").value.trim())addPlayer();
+    if(players.length<1){ge.textContent="Écris un prénom, puis touche + pour l'ajouter.";return}
+    audio();const ok=await enableMotion();
+    if(!ok){ge.textContent="Accès aux capteurs refusé. Ferme complètement Safari, rouvre la page et choisis « Autoriser ».";return}
+    scores={};idx=0;startTurn();
+  }catch(e){ge.textContent="Erreur : "+e.message}
+};
+$("ready").onclick=()=>{
+  audio();show("hold");sens.init=false;sens.got=false;sens.s=0;
+  $("time").hidden=true;$("gauges").hidden=true;$("count").hidden=false;$("hmsg").textContent="Prépare-toi…";
+  let n=3;$("count").textContent=n;beep(600,.12);
+  const iv=setInterval(()=>{n--;
+    if(n>0){$("count").textContent=n;beep(600,.12)}
+    else{clearInterval(iv);startHold()}},1000);
+};
+function startHold(){
+  if(!sens.got){$("count").hidden=true;$("hmsg").textContent="Capteurs indisponibles sur cet appareil. Essaie sur un téléphone, en https.";setTimeout(()=>show("setup"),3500);return}
+  beep(900,.25);$("count").hidden=true;$("time").hidden=false;$("gauges").hidden=false;$("hmsg").textContent="Ne bouge pas… 🧊";
+  life=100;t0=lastT=performance.now();state="hold";wake();loop();
+}
+function loop(){
+  if(state!=="hold")return;
+  const now=performance.now(),dt=Math.min(.1,(now-lastT)/1000);lastT=now;
+  if(now-sens.at>1500){endHold(0,true);return}                 /* capteurs perdus */
+  const T=LEVELS[level].T,ratio=sens.s/T;
+  if(ratio>1)life-=dt*40*Math.min(ratio,3);else life=Math.min(100,life+dt*8);
+  const sec=(now-t0)/1000;
+  $("time").textContent=sec.toFixed(1);
+  $("shake").style.transform="scaleX("+Math.min(1,ratio/2)+")";
+  $("shakeM").classList.toggle("shake",ratio>1);
+  $("life").style.transform="scaleX("+Math.max(0,life/100)+")";
+  if(life<=0){endHold(sec,false);return}
+  if(sec>=CAP){endHold(CAP,false);return}
+  raf=requestAnimationFrame(loop);
+}
+function verdict(sec){return sec>=CAP?"MAIN DE FER ! 🦾":sec>=30?"Mains de chirurgien 🧑‍⚕️":sec>=15?"Pas mal du tout 💪":sec>=5?"Ça tremble un peu 😅":"Tu trembles comme une feuille 🍃"}
+function endHold(sec,lostSensor){
+  state="idle";cancelAnimationFrame(raf);unwake();
+  if(lostSensor){$("hmsg").textContent="Capteurs perdus, on recommence.";setTimeout(startTurn,1500);return}
+  beep(140,.5,"sawtooth");if(navigator.vibrate)navigator.vibrate([150,60,250]);
+  scores[players[idx]]=sec;
+  $("rwho").textContent=players[idx];$("rtime").textContent=sec.toFixed(1)+" s";$("rverdict").textContent=verdict(sec);
+  $("next").textContent=idx<players.length-1?"JOUEUR SUIVANT":"VOIR LE CLASSEMENT";
+  show("result");
+}
+$("next").onclick=()=>{
+  if(idx<players.length-1){idx++;startTurn();return}
+  const lb=$("board");lb.innerHTML="";
+  const rank=players.slice().sort((a,b)=>scores[b]-scores[a]);
+  rank.forEach(p=>{const li=document.createElement("li"),s=document.createElement("span"),b=document.createElement("b");
+    s.textContent=p;b.textContent=scores[p].toFixed(1)+" s";li.append(s,b);lb.appendChild(li)});
+  const top=scores[rank[0]],k="mf-best-"+level,old=load(k,0);
+  if(top>old){save(k,top);$("rec").textContent="Nouveau record : "+top.toFixed(1)+" s ! 🎉"}else $("rec").textContent="";
+  show("end");
+};
+$("again").onclick=()=>{scores={};idx=0;startTurn()};
+$("quit").onclick=()=>{paintSetup();show("setup")};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&state==="hold")wake()});
+paintMute();paintSetup();
+</script>
+<script src="https://georges154.github.io/arcade-back.js"></script>
+</body>
+</html>
